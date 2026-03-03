@@ -11,6 +11,17 @@ if (ENABLE_HYDRA)
 	add_definitions(-DHAVE_HYDRA)
 endif (ENABLE_HYDRA)
 
+# MPI_UCX and HYDRA are mutually exclusive
+if (TRANSPORT STREQUAL "MPI_UCX" AND ENABLE_HYDRA)
+	message(FATAL_ERROR "MPI_UCX transport and ENABLE_HYDRA are mutually exclusive. MPI_UCX provides its own process management.")
+endif()
+
+# For MPI_UCX transport, find MPI and link to the main executable
+if (TRANSPORT STREQUAL "MPI_UCX")
+	find_package(MPI REQUIRED)
+	include_directories(${MPI_CXX_INCLUDE_PATH})
+endif()
+
 message(STATUS "Using ${CMAKE_CXX_COMPILER_ID} compiler")
 
 if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")	
@@ -78,3 +89,14 @@ if (ENABLE_HYDRA)
 	add_subdirectory(launcher)
 	target_link_libraries(lseb launcher)
 endif (ENABLE_HYDRA)
+
+# Link MPI libraries for MPI_UCX transport
+if (TRANSPORT STREQUAL "MPI_UCX")
+	target_link_libraries(lseb ${MPI_CXX_LIBRARIES})
+	if(MPI_CXX_COMPILE_FLAGS)
+		set_target_properties(lseb PROPERTIES COMPILE_FLAGS "${MPI_CXX_COMPILE_FLAGS}")
+	endif()
+	if(MPI_CXX_LINK_FLAGS)
+		set_target_properties(lseb PROPERTIES LINK_FLAGS "${MPI_CXX_LINK_FLAGS}")
+	endif()
+endif()

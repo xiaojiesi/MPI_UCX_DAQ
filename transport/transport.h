@@ -9,6 +9,10 @@
 #include "transport/libfabric/socket.h"
 #include "transport/libfabric/acceptor.h"
 #include "transport/libfabric/connector.h"
+#elif defined(MPI_UCX)
+#include "transport/mpi_ucx/socket.h"
+#include "transport/mpi_ucx/acceptor.h"
+#include "transport/mpi_ucx/connector.h"
 #else
 static_assert(true, "Missing transport layer!");
 #endif

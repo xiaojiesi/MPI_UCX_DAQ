@@ -73,8 +73,46 @@ target_link_libraries(
   ${LIBFABRIC_LIBRARIES}
 )
 
+elseif (TRANSPORT STREQUAL "MPI_UCX")
+
+find_package(MPI REQUIRED)
+
+include_directories(
+  ${LSEB_SOURCE_DIR}
+  ${MPI_CXX_INCLUDE_PATH}
+)
+
+add_library(
+  transport
+  mpi_ucx/socket.cpp
+  mpi_ucx/acceptor.cpp
+  mpi_ucx/connector.cpp
+)
+
+target_include_directories(
+  transport
+  PUBLIC
+  ${LSEB_SOURCE_DIR}
+  ${MPI_CXX_INCLUDE_PATH}
+)
+
+target_link_libraries(
+  transport
+  ${MPI_CXX_LIBRARIES}
+)
+
+if(MPI_CXX_COMPILE_FLAGS)
+  set_target_properties(transport PROPERTIES
+    COMPILE_FLAGS "${MPI_CXX_COMPILE_FLAGS}")
+endif()
+
+if(MPI_CXX_LINK_FLAGS)
+  set_target_properties(transport PROPERTIES
+    LINK_FLAGS "${MPI_CXX_LINK_FLAGS}")
+endif()
+
 else()
-    message(FATAL_ERROR "The variable TRANSPORT is not properly set.")
+    message(FATAL_ERROR "The variable TRANSPORT is not properly set. Use one of: VERBS, FI_VERBS, FI_TCP, MPI_UCX")
     # exit due to fatal error
 endif()
 

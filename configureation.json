@@ -1,0 +1,24 @@
+{
+  "LOG_LEVEL": "info",
+  "GENERATOR": {
+    "MEAN": 8000,
+    "STD_DEV": 0,
+    "FREQUENCY": 50000
+  },
+  "GENERAL": {
+    "MAX_FRAGMENT_SIZE": 9000,
+    "BULKED_EVENTS": 1,
+    "CREDITS": 64
+  },
+  "ENDPOINTS": {
+    "n0": { "HOST": "127.0.0.1", "PORT": 5000 },
+    "n1": { "HOST": "127.0.0.1", "PORT": 5001 },
+    "n2": { "HOST": "127.0.0.1", "PORT": 5002 },
+    "n3": { "HOST": "127.0.0.1", "PORT": 5003 },
+    "n4": { "HOST": "127.0.0.1", "PORT": 5004 },
+    "n5": { "HOST": "127.0.0.1", "PORT": 5005 },
+    "n6": { "HOST": "127.0.0.1", "PORT": 5006 },
+    "n7": { "HOST": "127.0.0.1", "PORT": 5007 }
+  }
+}
+
