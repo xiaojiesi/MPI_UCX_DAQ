@@ -1,0 +1,2 @@
+# MPI_UCX_DAQ
+这是一个基于MPI+UCX的版本去实现LHCB事件构建阶段的基准测试程序，可以用来评估IB网络与RoCEv2网络的性能
